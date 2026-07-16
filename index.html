@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksplorasi Nenek Moyang Bangsa Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --primary: #5c4033;
+            --secondary: #8b7355;
+            --accent: #d2b48c;
+            --bg: #fdfaf5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .theory-tab.active {
+            border-bottom: 4px solid var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Bumi Nusantara (Cream, Slate, Wood, Clay) -->
+<!-- Application Structure Plan: 
+    1. Dashboard-Style Navigation: Memudahkan siswa berpindah antar materi, kuis, dan lab tanpa refresh.
+    2. Interactive Theory Explorer: Menggunakan sistem tab untuk 3 teori utama guna mengurangi beban kognitif.
+    3. Dynamic Comparison Data: Menggunakan Chart.js untuk visualisasi gelombang migrasi agar data numerik/kronologis lebih mudah dipahami.
+    4. Gamified Digital Lab: Simulasi mencocokkan artefak untuk melatih kemampuan analisis spasial dan bukti fisik.
+    5. Modular Quiz & Assessment: Komponen interaktif yang memberikan umpan balik instan untuk mendukung evaluasi mandiri.
+-->
+<!-- Visualization & Content Choices:
+    - Teori Asal-Usul -> Tabbed Content -> Interaksi klik untuk eksplorasi mandiri.
+    - Gelombang Migrasi (Yunnan) -> Bar Chart (Chart.js) -> Memvisualisasikan timeline migrasi.
+    - Bukti Teori (Taiwan) -> Radar Chart (Chart.js) -> Membandingkan kekuatan bukti (DNA, Bahasa, Arkeologi).
+    - Lab Digital -> Drag-and-Click Simulation -> Menghubungkan artefak dengan lokasi/teori.
+    - Konfirmasi: Tidak ada SVG atau Mermaid JS digunakan.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="fixed top-0 w-full z-50 bg-white/90 border-b border-gray-200 shadow-sm px-4 py-3">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl">🗿</span>
+            <h1 class="font-bold text-xl text-[#5c4033] tracking-tight">Jejak Nusantara</h1>
+        </div>
+        <div class="hidden md:flex space-x-6 text-sm font-semibold uppercase tracking-wider">
+            <a href="#materi" class="hover:text-[#8b7355] transition">Materi</a>
+            <a href="#lab" class="hover:text-[#8b7355] transition">Lab Digital</a>
+            <a href="#kuis" class="hover:text-[#8b7355] transition">Kuis</a>
+            <a href="#hots" class="bg-[#5c4033] text-white px-4 py-2 rounded-full hover:bg-[#3e2b22] transition">Asesmen</a>
+        </div>
+        <div class="md:hidden text-2xl cursor-pointer" onclick="toggleMobileMenu()">☰</div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-white z-40 hidden flex-col items-center justify-center space-y-8 text-xl font-bold transition-all duration-300">
+    <a href="#materi" onclick="toggleMobileMenu()">Materi</a>
+    <a href="#lab" onclick="toggleMobileMenu()">Lab Digital</a>
+    <a href="#kuis" onclick="toggleMobileMenu()">Kuis</a>
+    <a href="#hots" onclick="toggleMobileMenu()">Asesmen</a>
+    <button class="text-3xl" onclick="toggleMobileMenu()">×</button>
+</div>
+
+<main class="pt-24 pb-12 px-4 max-w-7xl mx-auto">
+    
+    <!-- Header Section -->
+    <header class="text-center mb-16 py-12 bg-white rounded-3xl shadow-sm border border-gray-100">
+        <h2 class="text-4xl md:text-5xl font-bold text-[#333] mb-4">Menelusuri Akar Bangsa</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto px-4">
+            Indonesia adalah mozaik budaya yang besar. Bagian ini akan membantumu memahami proses panjang migrasi manusia yang membentuk identitas kita hari ini. Dari mana kita berasal? Mari kita temukan jawabannya.
+        </p>
+    </header>
+
+    <!-- Bagian 1: Materi Inti -->
+    <section id="materi" class="mb-20">
+        <div class="mb-10 text-center">
+            <span class="bg-[#d2b48c] text-[#5c4033] px-3 py-1 rounded-full text-xs font-bold uppercase">Bagian 1: Teori Asal-Usul</span>
+            <p class="mt-4 text-gray-700 italic">Pilih salah satu teori di bawah ini untuk melihat argumen dan bukti pendukungnya.</p>
+        </div>
+
+        <!-- Theory Tabs Interface -->
+        <div class="flex border-b border-gray-200 overflow-x-auto no-scrollbar mb-8">
+            <button onclick="switchTheory(0)" class="theory-tab active flex-shrink-0 px-6 py-4 text-sm md:text-base uppercase tracking-widest transition-all">1. Teori Nusantara</button>
+            <button onclick="switchTheory(1)" class="theory-tab flex-shrink-0 px-6 py-4 text-sm md:text-base uppercase tracking-widest transition-all">2. Teori Yunnan</button>
+            <button onclick="switchTheory(2)" class="theory-tab flex-shrink-0 px-6 py-4 text-sm md:text-base uppercase tracking-widest transition-all">3. Out of Taiwan</button>
+        </div>
+
+        <div id="theory-content" class="bg-white p-6 md:p-10 rounded-2xl shadow-sm min-h-[400px]">
+            <!-- Content Injected via JS -->
+        </div>
+
+        <!-- Data Visualization Section -->
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="mr-2">📊</span> Gelombang Migrasi (Teori Yunnan)
+                </h3>
+                <p class="text-sm text-gray-600 mb-6">Visualisasi perkiraan waktu kedatangan gelombang migrasi manusia ke Nusantara. Semakin lama waktunya (SM), semakin awal mereka tiba.</p>
+                <div class="chart-container">
+                    <canvas id="migrationChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-50 flex flex-col">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="mr-2">🔬</span> Kekuatan Bukti "Out of Taiwan"
+                </h3>
+                <p class="text-sm text-gray-600 mb-6">Analisis komparatif yang menunjukkan mengapa teori ini dianggap paling kuat saat ini berdasarkan 3 pilar bukti ilmiah.</p>
+                <div class="chart-container">
+                    <canvas id="evidenceChart"></canvas>
+                </div>
+                <div class="mt-auto pt-6 text-xs text-gray-400 italic">
+                    *Data diolah berdasarkan konsensus Arkeologi & Genetika Kontemporer.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian 3: Laboratorium Digital -->
+    <section id="lab" class="mb-20 bg-[#333] text-white p-8 md:p-12 rounded-[2rem] overflow-hidden relative">
+        <div class="relative z-10">
+            <div class="mb-8">
+                <span class="bg-[#d2b48c] text-[#5c4033] px-3 py-1 rounded-full text-xs font-bold uppercase">Bagian 2: Laboratorium Digital</span>
+                <h2 class="text-3xl font-bold mt-4">Detektif Sejarah: Artefak Hunter</h2>
+                <p class="mt-4 text-gray-300 max-w-xl">
+                    Sebagai arkeolog, tugasmu adalah mengidentifikasi temuan artefak dan menghubungkannya dengan teori yang didukungnya. Klik pada item untuk menganalisis!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div id="artefact-list" class="space-y-4">
+                    <!-- Artefacts injected via JS -->
+                </div>
+                <div id="lab-display" class="md:col-span-2 bg-[#444] rounded-xl p-8 border-2 border-dashed border-gray-600 flex flex-col items-center justify-center text-center min-h-[300px]">
+                    <div id="display-placeholder">
+                        <span class="text-6xl mb-4 block">🔍</span>
+                        <p class="text-gray-400">Pilih artefak di sebelah kiri untuk memulai analisis laboratorium.</p>
+                    </div>
+                    <div id="display-content" class="hidden w-full">
+                        <!-- Lab result injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Background Element -->
+        <div class="absolute bottom-[-50px] right-[-50px] text-[20rem] opacity-5 pointer-events-none">🏺</div>
+    </section>
+
+    <!-- Bagian 2: Kuis Cepat -->
+    <section id="kuis" class="mb-20">
+        <div class="text-center mb-10">
+            <span class="bg-[#d2b48c] text-[#5c4033] px-3 py-1 rounded-full text-xs font-bold uppercase">Bagian 3: Cek Pemahaman</span>
+            <h2 class="text-3xl font-bold mt-4">Kuis Kilat Detektif Sejarah</h2>
+        </div>
+
+        <div class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-md border border-gray-100">
+            <div id="quiz-container">
+                <!-- Quiz injected via JS -->
+            </div>
+            <div id="quiz-controls" class="mt-8 flex justify-between items-center">
+                <span id="quiz-progress" class="text-sm font-semibold text-gray-500">Pertanyaan 1/4</span>
+                <button onclick="nextQuestion()" id="next-btn" class="bg-[#5c4033] text-white px-6 py-2 rounded-lg font-bold hover:bg-[#3e2b22] transition">Lanjut</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bagian 4: Asesmen HOTS -->
+    <section id="hots" class="mb-20">
+        <div class="bg-gradient-to-br from-[#8b7355] to-[#5c4033] text-white p-10 md:p-16 rounded-[2.5rem] shadow-2xl">
+            <div class="max-w-3xl">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Tantangan Berpikir Kritis (HOTS)</h2>
+                <p class="text-lg text-tan-100 mb-10 opacity-90">
+                    Pilih salah satu proyek di bawah ini untuk menunjukkan kedalaman pemahamanmu. Gunakan bukti ilmiah untuk memperkuat argumenmu.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                        <span class="text-3xl mb-4 block">✍️</span>
+                        <h4 class="text-xl font-bold mb-3">Tugas A: Analisis Esai</h4>
+                        <p class="text-sm opacity-80 leading-relaxed">
+                            "Mengapa teori sains sejarah bisa berubah seiring waktu?" Tulis esai kritis 300-500 kata tentang dampak temuan DNA pada buku teks lama.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition cursor-pointer">
+                        <span class="text-3xl mb-4 block">🗺️</span>
+                        <h4 class="text-xl font-bold mb-3">Tugas B: Proyek Debat</h4>
+                        <p class="text-sm opacity-80 leading-relaxed">
+                            Bentuk tim dan buatlah Mind Map Digital yang mendukung salah satu teori utama dengan menyertakan bukti arkeologis terbaru.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-white border-t border-gray-100 py-12 px-4 text-center">
+    <div class="max-w-7xl mx-auto">
+        <p class="text-gray-400 text-sm mb-2">&copy; 2024 Media Pembelajaran IPS Interaktif</p>
+        <p class="text-[#5c4033] font-serif italic font-bold">"Bangsa yang besar adalah bangsa yang mengenal asal-usulnya."</p>
+    </div>
+</footer>
+
+<script>
+    // --- Data Store ---
+    const theories = [
+        {
+            title: "Teori Nusantara",
+            subtitle: "Keaslian dari Tanah Air",
+            desc: "Teori ini berfokus pada kemandirian peradaban Nusantara. Tokoh seperti Mohammad Yamin percaya bahwa bangsa Indonesia tidak bermigrasi, melainkan berevolusi dari manusia purba yang memang sudah menetap di wilayah ini.",
+            bullets: [
+                "<b>Fosil Melimpah:</b> Penemuan Pithecanthropus Erectus di Solo & Ngandong.",
+                "<b>Bahasa Mandiri:</b> Bahasa Melayu dianggap memiliki karakteristik yang terlalu unik untuk berasal dari luar.",
+                "<b>Kemajuan Peradaban:</b> Keyakinan bahwa peradaban tinggi Nusantara memerlukan waktu evolusi lokal yang sangat lama."
+            ],
+            icon: "🛖"
+        },
+        {
+            title: "Teori Yunnan",
+            subtitle: "Migrasi Selatan Tiongkok",
+            desc: "Teori klasik yang menyatakan nenek moyang kita turun dari wilayah Yunnan (Tiongkok Selatan). Migrasi ini terjadi dalam tiga gelombang utama yang membawa kebudayaan berbeda-beda.",
+            bullets: [
+                "<b>Kapak Persegi:</b> Kesamaan artefak batu di Yunnan dengan yang ditemukan di Indonesia.",
+                "<b>Persamaan Bahasa:</b> Adanya hubungan linguistik dasar antara masyarakat Asia daratan dan kepulauan.",
+                "<b>Tiga Gelombang:</b> Melanesoid, Proto Melayu, dan Deutero Melayu."
+            ],
+            icon: "🛶"
+        },
+        {
+            title: "Teori Out of Taiwan",
+            subtitle: "Penutur Austronesia dari Formosa",
+            desc: "Teori paling mutakhir yang didukung bukti DNA. Menyatakan bahwa perpindahan dimulai dari Taiwan sekitar 5000 tahun lalu, menyebar melalui Filipina hingga ke seluruh Nusantara dan Pasifik.",
+            bullets: [
+                "<b>Bukti DNA:</b> Kecocokan genetik yang kuat antara penduduk asli Taiwan (Formosa) dengan masyarakat Nusantara.",
+                "<b>Linguistik Austronesia:</b> Rumpun bahasa Austronesia memiliki keragaman tertinggi di Taiwan.",
+                "<b>Tembikar Merah:</b> Jejak arkeologis 'Red-Slipped Pottery' dari Taiwan ke Sulawesi."
+            ],
+            icon: "🚢"
+        }
+    ];
+
+    const quizData = [
+        {
+            q: "Teori apa yang berargumen bahwa nenek moyang kita berasal dari evolusi lokal di wilayah Indonesia?",
+            options: ["Teori Yunnan", "Teori Nusantara", "Teori Out of Taiwan", "Teori Out of Africa"],
+            correct: 1
+        },
+        {
+            q: "Suku Jawa, Sunda, dan Bugis menurut Teori Yunnan masuk dalam golongan migrasi apa?",
+            options: ["Melanesoid", "Proto Melayu", "Deutero Melayu", "Austroasiatik"],
+            correct: 2
+        },
+        {
+            q: "Apa bukti terkuat yang menjadikan Teori Out of Taiwan paling diakui saat ini?",
+            options: ["Penemuan Fosil", "Ukuran Kapak", "Analisis DNA & Bahasa", "Cerita Rakyat"],
+            correct: 2
+        },
+        {
+            q: "Kebudayaan perunggu (Dongson) dibawa ke Indonesia oleh gelombang migrasi...",
+            options: ["Proto Melayu", "Melanesoid", "Deutero Melayu", "Fosil Manusia Purba"],
+            correct: 2
+        }
+    ];
+
+    const labArtefacts = [
+        { name: "Kapak Persegi", icon: "🪓", theory: "Yunnan", note: "Mendukung Teori Yunnan karena kemiripannya dengan alat batu di Asia Tengah." },
+        { name: "Tembikar Merah", icon: "🏺", theory: "Taiwan", note: "Jejak penting migrasi Austronesia dari Taiwan menuju Sulawesi." },
+        { name: "Nekara Perunggu", icon: "🥁", theory: "Yunnan", note: "Bukti gelombang Deutero Melayu yang membawa kebudayaan Dongson." },
+        { name: "Fosil Wajakensis", icon: "💀", theory: "Nusantara", note: "Fosil manusia purba yang ditemukan di Jawa, menguatkan Teori Nusantara." }
+    ];
+
+    // --- State Management ---
+    let currentQuizIndex = 0;
+    let userScore = 0;
+
+    // --- Functions ---
+    
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+        menu.classList.toggle('flex');
+    }
+
+    function switchTheory(index) {
+        const content = document.getElementById('theory-content');
+        const tabs = document.querySelectorAll('.theory-tab');
+        const theory = theories[index];
+
+        tabs.forEach((tab, i) => {
+            if(i === index) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+
+        content.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 animate-fadeIn">
+                <div class="bg-[#fdfaf5] text-6xl p-8 rounded-3xl shadow-inner">${theory.icon}</div>
+                <div class="flex-1">
+                    <h3 class="text-3xl font-bold text-[#5c4033] mb-2">${theory.title}</h3>
+                    <p class="text-[#8b7355] font-semibold italic mb-6">${theory.subtitle}</p>
+                    <p class="text-gray-700 leading-relaxed mb-8">${theory.desc}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${theory.bullets.map(b => `
+                            <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-[#d2b48c] text-sm">
+                                ${b}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- Charts Initialization ---
+    function initCharts() {
+        const ctxMigration = document.getElementById('migrationChart').getContext('2d');
+        new Chart(ctxMigration, {
+            type: 'bar',
+            data: {
+                labels: ['Melanesoid', 'Proto Melayu', 'Deutero Melayu'],
+                datasets: [{
+                    label: 'Perkiraan Kedatangan (Tahun SM)',
+                    data: [70000, 1500, 500],
+                    backgroundColor: ['#5c4033', '#8b7355', '#d2b48c'],
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Tahun SM' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        const ctxEvidence = document.getElementById('evidenceChart').getContext('2d');
+        new Chart(ctxEvidence, {
+            type: 'radar',
+            data: {
+                labels: ['DNA', 'Bahasa', 'Arkeologi', 'Fosil', 'Budaya'],
+                datasets: [{
+                    label: 'Bobot Kekuatan Bukti',
+                    data: [95, 90, 80, 40, 75],
+                    fill: true,
+                    backgroundColor: 'rgba(139, 115, 85, 0.2)',
+                    borderColor: '#8b7355',
+                    pointBackgroundColor: '#5c4033',
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+    }
+
+    // --- Quiz Engine ---
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        const q = quizData[currentQuizIndex];
+        
+        document.getElementById('quiz-progress').innerText = `Pertanyaan ${currentQuizIndex + 1}/${quizData.length}`;
+
+        container.innerHTML = `
+            <h4 class="text-xl font-bold mb-6">${q.q}</h4>
+            <div class="space-y-4">
+                ${q.options.map((opt, i) => `
+                    <button onclick="checkAnswer(${i})" class="quiz-opt w-full text-left p-4 rounded-xl border border-gray-200 hover:border-[#8b7355] hover:bg-[#fdfaf5] transition group flex items-center">
+                        <span class="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center mr-4 group-hover:bg-[#8b7355] group-hover:text-white transition">${String.fromCharCode(65+i)}</span>
+                        ${opt}
+                    </button>
+                `).join('')}
+            </div>
+        `;
+        document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function checkAnswer(index) {
+        const q = quizData[currentQuizIndex];
+        const buttons = document.querySelectorAll('.quiz-opt');
+        
+        buttons.forEach((btn, i) => {
+            btn.disabled = true;
+            if(i === q.correct) {
+                btn.classList.add('bg-green-100', 'border-green-500');
+            } else if(i === index) {
+                btn.classList.add('bg-red-100', 'border-red-500');
+            }
+        });
+
+        if(index === q.correct) userScore++;
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if(currentQuizIndex < quizData.length - 1) {
+            currentQuizIndex++;
+            renderQuiz();
+        } else {
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="text-center py-8">
+                    <span class="text-6xl mb-4 block">🏆</span>
+                    <h4 class="text-2xl font-bold mb-2">Kuis Selesai!</h4>
+                    <p class="text-gray-600 mb-6">Skor kamu: ${userScore} dari ${quizData.length}</p>
+                    <button onclick="location.reload()" class="bg-[#5c4033] text-white px-8 py-3 rounded-full font-bold">Ulangi Materi</button>
+                </div>
+            `;
+            document.getElementById('quiz-controls').classList.add('hidden');
+        }
+    }
+
+    // --- Lab Digital Engine ---
+    function initLab() {
+        const artefactList = document.getElementById('artefact-list');
+        artefactList.innerHTML = labArtefacts.map((art, i) => `
+            <div onclick="analyzeArtefact(${i})" class="bg-[#444] p-4 rounded-xl cursor-pointer hover:bg-[#555] transition flex items-center space-x-4 border border-transparent hover:border-[#d2b48c]">
+                <span class="text-3xl">${art.icon}</span>
+                <span class="font-semibold text-sm">${art.name}</span>
+            </div>
+        `).join('');
+    }
+
+    function analyzeArtefact(index) {
+        const art = labArtefacts[index];
+        const placeholder = document.getElementById('display-placeholder');
+        const content = document.getElementById('display-content');
+        
+        placeholder.classList.add('hidden');
+        content.classList.remove('hidden');
+
+        content.innerHTML = `
+            <div class="animate-fadeIn">
+                <span class="text-7xl mb-4 block">${art.icon}</span>
+                <h4 class="text-2xl font-bold text-[#d2b48c] mb-2">${art.name}</h4>
+                <div class="inline-block bg-white/10 px-4 py-1 rounded-full text-xs mb-6 uppercase tracking-widest">Analisis Arkeologis</div>
+                <p class="text-gray-300 leading-relaxed max-w-lg mx-auto mb-8">${art.note}</p>
+                <div class="bg-[#5c4033] p-4 rounded-lg inline-block border border-[#8b7355]">
+                    <p class="text-xs text-gray-400 uppercase">Teori yang Didukung:</p>
+                    <p class="text-lg font-bold text-white">Teori ${art.theory}</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- Initialize ---
+    window.onload = () => {
+        switchTheory(0);
+        initCharts();
+        renderQuiz();
+        initLab();
+    };
+</script>
+
+</body>
+</html>
